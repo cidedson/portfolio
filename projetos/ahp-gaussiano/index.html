@@ -79,10 +79,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-e02e479d25f0a4a5979a5a33258b8987.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-5e3f5407cc1da2344ed4261c711f1066.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-1e4d977c0adfea7a866397783972d76e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -112,6 +112,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
 
+<link rel="stylesheet" href="../../styles.css">
 <meta property="og:title" content="AHP Gaussiano passo a passo – Cid Póvoas">
 <meta property="og:description" content="O protótipo em tidyverse que virou o pacote AHPGaussian no CRAN.">
 <meta property="og:image" content="https://cidedson.github.io/portfolio/projetos/ahp-gaussiano/index_files/figure-html/fig-ranking-1.png">
@@ -157,7 +158,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://www.instagram.com/cidedson"> <i class="bi bi-instagram" role="img" aria-label="Instagram">
+    <a class="nav-link" href="https://CRAN.R-project.org/package=AHPGaussian"> <i class="bi bi-box-seam" role="img" aria-label="AHPGaussian no CRAN">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -194,7 +195,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1 class="title">AHP Gaussiano passo a passo</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Multicritério</div>
-    <div class="quarto-category">tidyverse</div>
     <div class="quarto-category">Reproduzível</div>
   </div>
   </div>
@@ -224,7 +224,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><span class="badge-repro">Reproduzível</span></p>
 <p>Protótipo do método AHP Gaussiano (metodologia de Marcos dos Santos) que deu origem ao pacote <a href="https://CRAN.R-project.org/package=AHPGaussian">AHPGaussian</a>. Exemplo: escolher entre três celulares usando quatro critérios.</p>
 <p>A ideia do método: o peso de cada critério vem da dispersão das alternativas nele (coeficiente de variação). Critério em que todo mundo é parecido pesa pouco. Critério que separa as alternativas pesa muito.</p>
 <section id="dados" class="level2">
@@ -362,7 +361,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ranking, <span class="fu">aes</span>(<span class="at">x =</span> ponderacoes, <span class="at">y =</span> <span class="fu">reorder</span>(name, ponderacoes))) <span class="sc">+</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#2e7d32"</span>, <span class="at">width =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#047857"</span>, <span class="at">width =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">round</span>(ponderacoes, <span class="dv">3</span>)), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.15</span>) <span class="sc">+</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.15</span>))) <span class="sc">+</span></span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Pontuação (AHP Gaussiano)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
@@ -481,6 +480,11 @@ Figura&nbsp;1: Pontuação final de cada alternativa.
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -798,13 +802,29 @@ Figura&nbsp;1: Pontuação final de cada alternativa.
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>© 2026 Cid Edson Mendonça Póvoas</p>
+</div>   
     <div class="nav-footer-center">
-<p>Cid Edson Mendonça Póvoas · feito com R e Quarto</p>
-</div>
-    <div class="nav-footer-right">
       &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/cidedson">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://CRAN.R-project.org/package=AHPGaussian">
+<p>CRAN</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://orcid.org/0000-0002-0774-1421">
+<p>ORCID</p>
+</a>
+  </li>  
+</ul>
     </div>
   </div>
 </footer>
