@@ -2,7 +2,7 @@
 title: "Dashboard COVID-19: mundo e Brasil"
 description: "Flexdashboard com mapas Leaflet, gráficos Plotly e tabelas interativas, atualizado até março de 2022."
 date: 2022-03-29
-categories: [COVID-19, Dashboard, Leaflet, Plotly]
+categories: [COVID-19, Dashboard]
 image: thumb.jpg
 ---
 

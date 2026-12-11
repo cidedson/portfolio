@@ -1,24 +1,8 @@
 ---
-title: "Cid Edson Mendonça Póvoas"
-subtitle: "Agrônomo · Analista de dados · R"
+pagetitle: "Cid Póvoas · Dados, agronomia e R"
+description: "Agrônomo e analista de dados. Análises em R de agronomia, estatística, geoprocessamento e COVID-19."
+page-layout: full
 toc: false
-# Quer foto? Salva um quadrado como foto.jpg na raiz e descomenta a linha abaixo.
-# image: foto.jpg
-about:
-  template: jolla
-  links:
-    - icon: github
-      text: GitHub
-      href: https://github.com/cidedson
-    - icon: box-seam
-      text: AHPGaussian no CRAN
-      href: https://CRAN.R-project.org/package=AHPGaussian
-    - icon: person-vcard
-      text: ORCID
-      href: https://orcid.org/0000-0002-0774-1421
-    - icon: instagram
-      text: Instagram
-      href: https://www.instagram.com/cidedson
 listing:
   id: destaques
   contents:
@@ -27,18 +11,64 @@ listing:
     - projetos/precipitacao-elevacao-sp/index.qmd
   type: grid
   grid-columns: 3
-  image-height: 170px
-  fields: [image, title, description]
+  image-height: 190px
+  fields: [image, categories, title, description]
   sort: false
 ---
 
-Agrônomo pela UESC, com MBA em Data Science e Analytics pela ESALQ/USP. Passei 15 anos em telecomunicações antes de trocar os cabos pelos dados agronômicos. Hoje sou analista de dados na **Corteva Agriscience**, no time de Agronomia Brasil & Paraguai.
+::::::: home
 
-Sou autor do pacote [**AHPGaussian**](https://CRAN.R-project.org/package=AHPGaussian), que implementa no R o método multicritério AHP Gaussiano criado por Marcos dos Santos.
+:::::: hero
 
-## Destaques
+::::: hero-text
+
+::: hero-eyebrow
+Agronomia · Estatística · Ciência de dados
+:::
+
+# Cid Edson Mendonça Póvoas
+
+::: hero-lead
+Agrônomo e analista de dados. Transformo dados de campo em decisão, com estatística aplicada, mapas e painéis, de preferência em R.
+:::
+
+::: hero-cta
+[Ver projetos](projetos.qmd){.btn .btn-primary} [GitHub](https://github.com/cidedson){.btn .btn-outline-secondary} [AHPGaussian no CRAN](https://CRAN.R-project.org/package=AHPGaussian){.btn .btn-outline-secondary}
+:::
+
+:::::
+
+::: fact-card
+Hoje
+: Analista de dados na Corteva Agriscience, no time de Agronomia Brasil & Paraguai
+
+Formação
+: Agronomia (UESC) · MBA em Data Science e Analytics (ESALQ/USP)
+
+Open source
+: Autor do pacote AHPGaussian no CRAN, com Marcos dos Santos
+
+Trajetória
+: 15 anos em telecomunicações antes de migrar para a agronomia e os dados
+:::
+
+::::::
+
+::: section-head
+## Projetos em destaque
+
+[Todos os projetos →](projetos.qmd)
+:::
 
 ::: {#destaques}
 :::
 
-[Ver todos os projetos →](projetos.qmd){.btn .btn-primary}
+::: section-head
+## Ferramentas
+:::
+
+::: chips
+[R]{.chip} [tidyverse]{.chip} [ggplot2]{.chip} [Shiny]{.chip} [Quarto]{.chip} [sf · terra]{.chip} [Leaflet]{.chip} [Power BI]{.chip} [Power Automate]{.chip} [Databricks]{.chip} [ArcGIS]{.chip} [Excel]{.chip}
+:::
+
+:::::::

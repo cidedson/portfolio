@@ -2,7 +2,7 @@
 title: "Cacau no Sul da Bahia"
 description: "Pés de cacau por município (Censo Agropecuário 2017, IBGE/SIDRA) em mapas estáticos e interativos."
 date: 2020-02-10
-categories: [Geoprocessamento, Cacau, Censo Agro, Leaflet]
+categories: [Geoprocessamento]
 image: thumb.jpg
 ---
 

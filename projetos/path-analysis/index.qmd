@@ -2,7 +2,7 @@
 title: "Análise de trilha (path analysis)"
 description: "Correlações com significância e efeitos diretos e indiretos entre caracteres, com lavaan e semPlot."
 date: 2022-04-28
-categories: [Estatística, Melhoramento, lavaan]
+categories: [Estatística]
 image: thumb.jpg
 ---
 

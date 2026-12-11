@@ -59,18 +59,19 @@ ggplot(cv, aes(y = linha, colour = tipo)) +
   geom_segment(aes(x = inicio, xend = fim, yend = linha), linewidth = 6, lineend = "round") +
   geom_vline(xintercept = hoje, linetype = "dotted", colour = "grey40") +
   facet_grid(tipo ~ ., scales = "free_y", space = "free_y") +
-  scale_colour_manual(values = c("#1b5e20", "#2e7d32", "#66bb6a", "#a5d6a7"), guide = "none") +
+  scale_colour_manual(values = c("#065f46", "#047857", "#34d399", "#94a3b8"), guide = "none") +
   scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
-  labs(x = NULL, y = NULL, title = "Curriculum Vitae Timeline", subtitle = "Cid Edson Póvoas") +
+  labs(x = NULL, y = NULL) +
   theme_minimal(base_size = 12) +
   theme(
     panel.grid.minor = element_blank(),
     panel.grid.major.y = element_blank(),
-    strip.text.y = element_text(angle = 0, face = "bold", hjust = 0),
+    strip.text.y = element_text(angle = 0, face = "bold", hjust = 0, colour = "#0f172a"),
+    axis.text = element_text(colour = "#334155"),
     plot.title.position = "plot"
   )
 ```
 
 ## Contato
 
-[GitHub](https://github.com/cidedson) · [ORCID](https://orcid.org/0000-0002-0774-1421) · [Instagram](https://www.instagram.com/cidedson)
+[GitHub](https://github.com/cidedson) · [ORCID](https://orcid.org/0000-0002-0774-1421) · [AHPGaussian no CRAN](https://CRAN.R-project.org/package=AHPGaussian)

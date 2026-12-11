@@ -2,7 +2,7 @@
 title: "COVID-19 nos municípios da Bahia"
 description: "Top 10 municípios, mapas de casos por 100 mil habitantes e um modelo SIR para Ilhéus, em abril de 2020."
 date: 2020-04-16
-categories: [COVID-19, Geoprocessamento, Modelagem, Leaflet]
+categories: [COVID-19, Geoprocessamento]
 image: thumb.jpg
 ---
 

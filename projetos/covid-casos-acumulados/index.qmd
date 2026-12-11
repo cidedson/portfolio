@@ -2,7 +2,7 @@
 title: "Casos acumulados de COVID-19 no mundo"
 description: "Curvas em escala log2 desde o 100º caso: Brasil comparado com China, EUA, Itália, Espanha, Alemanha e Reino Unido."
 date: 2020-04-11
-categories: [COVID-19, ggplot2, Visualização]
+categories: [COVID-19]
 image: thumb.jpg
 ---
 

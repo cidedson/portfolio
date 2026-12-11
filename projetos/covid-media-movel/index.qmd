@@ -2,7 +2,7 @@
 title: "Média móvel de COVID-19: Brasil, Bahia e Ilhéus"
 description: "Casos diários e média móvel de 7 dias em três escalas: país, estado e município, até julho de 2020."
 date: 2020-07-16
-categories: [COVID-19, Séries temporais, ggplot2]
+categories: [COVID-19]
 image: thumb.jpg
 ---
 

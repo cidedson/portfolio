@@ -2,7 +2,7 @@
 title: "Precipitação e relevo de São Paulo"
 description: "Chuva média anual, elevação, declividade e aspecto do terreno com WorldClim, SRTM e rayshader."
 date: 2021-07-01
-categories: [Geoprocessamento, Clima, Relevo, ggplot2]
+categories: [Geoprocessamento]
 image: thumb.jpg
 ---
 

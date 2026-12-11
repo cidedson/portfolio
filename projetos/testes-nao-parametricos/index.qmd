@@ -2,10 +2,8 @@
 title: "Testes não paramétricos em experimentos agrícolas"
 description: "Sinal, Mann-Whitney, Kruskal-Wallis, Friedman e Spearman resolvendo 6 exercícios de estatística experimental."
 date: 2020-08-07
-categories: [Estatística experimental, Agronomia, Reproduzível]
+categories: [Estatística, Reproduzível]
 ---
-
-<span class="badge-repro">Reproduzível</span>
 
 Seis exercícios (17.24 a 17.29) do livro *Estatística Experimental Aplicada às Ciências Agrárias* (Ferreira, 2018), resolvidos com `rstatix` e `ggpubr`. Cada um começa checando normalidade e homogeneidade e termina num gráfico pronto pra publicação.
 

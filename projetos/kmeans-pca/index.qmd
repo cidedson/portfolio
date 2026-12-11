@@ -2,10 +2,8 @@
 title: "k-means e PCA: estados americanos"
 description: "Quantos grupos existem nos dados de criminalidade dos EUA? Silhueta, cotovelo, k-means, dendrograma e PCA."
 date: 2020-07-08
-categories: [Machine Learning, Multivariada, Reproduzível]
+categories: [Machine Learning, Reproduzível]
 ---
-
-<span class="badge-repro">Reproduzível</span>
 
 Agrupamento dos 50 estados americanos pelo conjunto `USArrests` (assassinatos, agressões e estupros por 100 mil habitantes, e % de população urbana). Versão enxuta da análise publicada em julho de 2020.
 

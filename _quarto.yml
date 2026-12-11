@@ -6,6 +6,7 @@ project:
     - "projetos/*/index.qmd"
   resources:
     - "projetos/*/original.html"
+    - "assets/**"
 
 lang: pt
 
@@ -15,6 +16,7 @@ website:
   description: "Agronomia, estatística e ciência de dados em R."
   favicon: favicon.svg
   open-graph: true
+  search: true
   navbar:
     left:
       - href: index.qmd
@@ -27,19 +29,30 @@ website:
       - icon: github
         href: https://github.com/cidedson
         aria-label: GitHub
-      - icon: instagram
-        href: https://www.instagram.com/cidedson
-        aria-label: Instagram
+      - icon: box-seam
+        href: https://CRAN.R-project.org/package=AHPGaussian
+        aria-label: AHPGaussian no CRAN
   page-footer:
-    center: "Cid Edson Mendonça Póvoas · feito com R e Quarto"
+    left: "© 2026 Cid Edson Mendonça Póvoas"
+    right:
+      - text: GitHub
+        href: https://github.com/cidedson
+      - text: CRAN
+        href: https://CRAN.R-project.org/package=AHPGaussian
+      - text: ORCID
+        href: https://orcid.org/0000-0002-0774-1421
 
 format:
   html:
     theme: [cosmo, custom.scss]
+    css: styles.css
     toc: true
+    toc-title: "Nesta página"
     code-copy: true
     code-overflow: wrap
+    highlight-style: github
     date-format: "MMM YYYY"
+    link-external-newwindow: true
 
 execute:
   freeze: auto
