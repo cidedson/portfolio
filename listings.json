@@ -1,0 +1,25 @@
+[
+  {
+    "listing": "/index.html",
+    "items": [
+      "/projetos/ahp-gaussiano/index.html",
+      "/projetos/covid-dashboard/index.html",
+      "/projetos/precipitacao-elevacao-sp/index.html"
+    ]
+  },
+  {
+    "listing": "/projetos.html",
+    "items": [
+      "/projetos/ahp-gaussiano/index.html",
+      "/projetos/path-analysis/index.html",
+      "/projetos/covid-dashboard/index.html",
+      "/projetos/precipitacao-elevacao-sp/index.html",
+      "/projetos/testes-nao-parametricos/index.html",
+      "/projetos/covid-media-movel/index.html",
+      "/projetos/kmeans-pca/index.html",
+      "/projetos/covid-bahia/index.html",
+      "/projetos/covid-casos-acumulados/index.html",
+      "/projetos/cacau-sul-bahia/index.html"
+    ]
+  }
+]

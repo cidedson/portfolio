@@ -1,0 +1,282 @@
+[
+  {
+    "objectID": "sobre.html",
+    "href": "sobre.html",
+    "title": "Sobre",
+    "section": "",
+    "text": "Comecei como estagiário de informática em 2001, fui técnico e depois gerente técnico em telecom, e entrei na Agronomia na UESC, em Ilhéus. No caminho vieram o estágio na CEPLAC, a Mars, a consultoria em dados agrícolas, o MBA em Data Science e Analytics na ESALQ/USP e, desde 2022, a Corteva Agriscience.\nO fio que liga tudo é o mesmo: transformar dado bruto em decisão, de preferência em R."
+  },
+  {
+    "objectID": "sobre.html#linha-do-tempo",
+    "href": "sobre.html#linha-do-tempo",
+    "title": "Sobre",
+    "section": "Linha do tempo",
+    "text": "Linha do tempo\nEste gráfico é gerado em R a cada build do site, então a barra de “hoje” anda sozinha.\n\n\nVer o código\nlibrary(dplyr)\nlibrary(ggplot2)\n\nhoje &lt;- Sys.Date()\n\n# Confere as datas: Anovagro termina na véspera da Corteva (ajusta se seguiu depois).\ncv &lt;- tribble(\n  ~papel,                              ~onde,            ~tipo,         ~inicio,      ~fim,\n  \"Bacharelado em Agronomia\",          \"UESC\",           \"Formação\",    \"2015-07-19\", \"2020-01-27\",\n  \"Técnico em Segurança do Trabalho\",  \"IFBA\",           \"Formação\",    \"2012-01-01\", \"2014-03-01\",\n  \"Analista de Dados\",                 \"Corteva\",        \"Experiência\", \"2022-09-19\", as.character(hoje),\n  \"Agrônomo · Cientista de Dados\",     \"Anovagro\",       \"Experiência\", \"2021-09-29\", \"2022-09-18\",\n  \"Analista de Dados\",                 \"Consult & Agro\", \"Experiência\", \"2020-02-17\", \"2021-09-28\",\n  \"Estágio em Agronomia\",              \"Mars\",           \"Experiência\", \"2019-09-23\", \"2019-12-20\",\n  \"Estágio em Agronomia\",              \"CEPLAC\",         \"Experiência\", \"2017-06-01\", \"2018-07-01\",\n  \"Gerente Técnico\",                   \"CSM Telecom\",    \"Experiência\", \"2010-07-01\", \"2015-07-01\",\n  \"Técnico em Telecom\",                \"CSM Telecom\",    \"Experiência\", \"2005-04-01\", \"2010-07-01\",\n  \"Técnico em Telecom\",                \"TeleData\",       \"Experiência\", \"2002-06-01\", \"2004-02-01\",\n  \"Estágio\",                           \"BitWay\",         \"Experiência\", \"2001-03-01\", \"2001-09-01\",\n  \"R\",                                 \"Avançado\",       \"Habilidades\", \"2016-01-01\", as.character(hoje),\n  \"Excel\",                             \"Avançado\",       \"Habilidades\", \"2000-01-01\", as.character(hoje),\n  \"Power BI\",                          \"Intermediário\",  \"Habilidades\", \"2018-01-01\", as.character(hoje),\n  \"ArcGIS\",                            \"Intermediário\",  \"Habilidades\", \"2016-01-01\", as.character(hoje),\n  \"Desenvolvedor Web\",                 \"Ação Ilhéus\",    \"Voluntariado\",\"2008-01-01\", \"2012-01-01\",\n  \"Estágio\",                           \"NUPER\",          \"Voluntariado\",\"2017-05-01\", \"2018-04-01\"\n) |&gt;\n  mutate(\n    inicio = as.Date(inicio),\n    fim    = as.Date(fim),\n    meio   = inicio + (fim - inicio) / 2,\n    tipo   = factor(tipo, levels = c(\"Formação\", \"Experiência\", \"Habilidades\", \"Voluntariado\")),\n    linha  = paste(papel, \"·\", onde)\n  ) |&gt;\n  arrange(tipo, inicio) |&gt;\n  mutate(linha = factor(linha, levels = rev(unique(linha))))\n\nggplot(cv, aes(y = linha, colour = tipo)) +\n  geom_segment(aes(x = inicio, xend = fim, yend = linha), linewidth = 6, lineend = \"round\") +\n  geom_vline(xintercept = hoje, linetype = \"dotted\", colour = \"grey40\") +\n  facet_grid(tipo ~ ., scales = \"free_y\", space = \"free_y\") +\n  scale_colour_manual(values = c(\"#1b5e20\", \"#2e7d32\", \"#66bb6a\", \"#a5d6a7\"), guide = \"none\") +\n  scale_x_date(date_breaks = \"2 years\", date_labels = \"%Y\") +\n  labs(x = NULL, y = NULL, title = \"Curriculum Vitae Timeline\", subtitle = \"Cid Edson Póvoas\") +\n  theme_minimal(base_size = 12) +\n  theme(\n    panel.grid.minor = element_blank(),\n    panel.grid.major.y = element_blank(),\n    strip.text.y = element_text(angle = 0, face = \"bold\", hjust = 0),\n    plot.title.position = \"plot\"\n  )"
+  },
+  {
+    "objectID": "sobre.html#contato",
+    "href": "sobre.html#contato",
+    "title": "Sobre",
+    "section": "Contato",
+    "text": "Contato\nGitHub · ORCID · Instagram"
+  },
+  {
+    "objectID": "projetos/precipitacao-elevacao-sp/index.html",
+    "href": "projetos/precipitacao-elevacao-sp/index.html",
+    "title": "Precipitação e relevo de São Paulo",
+    "section": "",
+    "text": "Mapas climáticos e de relevo do estado de São Paulo, montados só com dados públicos. O script é parametrizado: trocando STATE &lt;- \"SP\" dá pra gerar o mesmo conjunto de mapas para outro estado.\nO que tem dentro\nFerramentas: geobr · raster · terra · exactextractr · ggspatial · rayshader"
+  },
+  {
+    "objectID": "projetos/precipitacao-elevacao-sp/index.html#relatório-original",
+    "href": "projetos/precipitacao-elevacao-sp/index.html#relatório-original",
+    "title": "Precipitação e relevo de São Paulo",
+    "section": "Relatório original",
+    "text": "Relatório original\nPara rodar de novo hoje, o raster::getData() precisa ser trocado pelo pacote geodata. Até lá, o relatório fica preservado como foi publicado.\n\n\nAbrir em tela cheia ↗\nPublicado originalmente no RPubs em 2021."
+  },
+  {
+    "objectID": "projetos/kmeans-pca/index.html",
+    "href": "projetos/kmeans-pca/index.html",
+    "title": "k-means e PCA: estados americanos",
+    "section": "",
+    "text": "Reproduzível\nAgrupamento dos 50 estados americanos pelo conjunto USArrests (assassinatos, agressões e estupros por 100 mil habitantes, e % de população urbana). Versão enxuta da análise publicada em julho de 2020.\nlibrary(dplyr)\nlibrary(knitr)\nlibrary(factoextra)\nlibrary(FactoMineR)\nlibrary(corrplot)"
+  },
+  {
+    "objectID": "projetos/kmeans-pca/index.html#dados-e-padronização",
+    "href": "projetos/kmeans-pca/index.html#dados-e-padronização",
+    "title": "k-means e PCA: estados americanos",
+    "section": "Dados e padronização",
+    "text": "Dados e padronização\nAs variáveis estão em escalas diferentes, então tudo vai pra média 0 e desvio 1 antes do agrupamento.\n\ndata(\"USArrests\")\nhead(USArrests) %&gt;% kable()\n\n\n\n\n\nMurder\nAssault\nUrbanPop\nRape\n\n\n\n\nAlabama\n13.2\n236\n58\n21.2\n\n\nAlaska\n10.0\n263\n48\n44.5\n\n\nArizona\n8.1\n294\n80\n31.0\n\n\nArkansas\n8.8\n190\n50\n19.5\n\n\nCalifornia\n9.0\n276\n91\n40.6\n\n\nColorado\n7.9\n204\n78\n38.7\n\n\n\n\ndf &lt;- scale(USArrests)"
+  },
+  {
+    "objectID": "projetos/kmeans-pca/index.html#número-ótimo-de-clusters",
+    "href": "projetos/kmeans-pca/index.html#número-ótimo-de-clusters",
+    "title": "k-means e PCA: estados americanos",
+    "section": "Número ótimo de clusters",
+    "text": "Número ótimo de clusters\n# Silhueta média\nfviz_nbclust(df, kmeans, method = \"silhouette\")\n# Método do cotovelo\nfviz_nbclust(df, kmeans, method = \"wss\") +\n  geom_vline(xintercept = 4, linetype = 2)"
+  },
+  {
+    "objectID": "projetos/kmeans-pca/index.html#k-means-com-4-grupos",
+    "href": "projetos/kmeans-pca/index.html#k-means-com-4-grupos",
+    "title": "k-means e PCA: estados americanos",
+    "section": "k-means com 4 grupos",
+    "text": "k-means com 4 grupos\n\nset.seed(123)\nkm.res &lt;- kmeans(df, 4, nstart = 25)\n\nkm.res$size\n\n[1]  8 13 16 13\n\nround(km.res$betweenss / km.res$totss * 100, 1)  # % da variação explicada pelos grupos\n\n[1] 71.2\n\naggregate(USArrests, by = list(cluster = km.res$cluster), mean) %&gt;% kable(digits = 1)\n\n\n\n\ncluster\nMurder\nAssault\nUrbanPop\nRape\n\n\n\n\n1\n13.9\n243.6\n53.8\n21.4\n\n\n2\n3.6\n78.5\n52.1\n12.2\n\n\n3\n5.7\n138.9\n73.9\n18.8\n\n\n4\n10.8\n257.4\n76.0\n33.2\n\n\n\n\n\n\nfviz_cluster(km.res, data = df,\n             geom = \"text\",\n             ellipse.type = \"euclid\",\n             star.plot = TRUE,\n             palette = \"Dark2\",\n             repel = TRUE,\n             ggtheme = theme_minimal())\n\n\n\n\n\n\n\nFigura 1"
+  },
+  {
+    "objectID": "projetos/kmeans-pca/index.html#dendrograma",
+    "href": "projetos/kmeans-pca/index.html#dendrograma",
+    "title": "k-means e PCA: estados americanos",
+    "section": "Dendrograma",
+    "text": "Dendrograma\n\ndista.hc &lt;- hclust(dist(df, method = \"euclidean\"), method = \"ward.D\")\nfviz_dend(dista.hc, cex = 0.5, k = 4, palette = \"Dark2\")"
+  },
+  {
+    "objectID": "projetos/kmeans-pca/index.html#pca",
+    "href": "projetos/kmeans-pca/index.html#pca",
+    "title": "k-means e PCA: estados americanos",
+    "section": "PCA",
+    "text": "PCA\n\nkm.pca &lt;- PCA(df, graph = FALSE, scale.unit = TRUE)\nget_eigenvalue(km.pca) %&gt;% kable(digits = 2)\n\n\n\n\n\neigenvalue\nvariance.percent\ncumulative.variance.percent\n\n\n\n\nDim.1\n2.48\n62.01\n62.01\n\n\nDim.2\n0.99\n24.74\n86.75\n\n\nDim.3\n0.36\n8.91\n95.66\n\n\nDim.4\n0.17\n4.34\n100.00\n\n\n\n\n\nfviz_eig(km.pca, addlabels = TRUE)\ndf %&gt;%\n  cor(method = \"spearman\") %&gt;%\n  corrplot(method = \"number\", type = \"upper\", tl.pos = \"td\")\n\n\n\n\n\n\n\n\n\n\n\nfviz_pca_biplot(km.pca,\n                geom.ind = \"point\",\n                fill.ind = as.factor(km.res$cluster), col.ind = \"black\",\n                pointshape = 21, pointsize = 2,\n                palette = \"Dark2\",\n                addEllipses = TRUE,\n                col.var = \"contrib\",\n                gradient.cols = c(\"#00AFBB\", \"#E7B800\", \"#FC4E07\"),\n                legend.title = list(fill = \"Grupo\", color = \"Contribuição\"))\n\n\n\n\n\n\n\n\nPublicado originalmente no RPubs em julho de 2020."
+  },
+  {
+    "objectID": "projetos/covid-dashboard/index.html",
+    "href": "projetos/covid-dashboard/index.html",
+    "title": "Dashboard COVID-19: mundo e Brasil",
+    "section": "",
+    "text": "Painel em flexdashboard que acompanhei durante a pandemia, com dados do repositório da Johns Hopkins University (CSSE). A base foi o tutorial de Yanchang Zhao (RDataMining, 2020), que expandi com páginas próprias para o Brasil e comparações entre países.\nO que tem dentro\n\nData: base por país com casos, óbitos, população e taxas por habitante, com filtros e exportação para CSV/Excel.\nWorld: mapa mundial, taxa de mortalidade, casos, ranking em barras, casos por milhão de habitantes e curvas em escala log.\nBrazil e Compare: o recorte brasileiro e comparações entre países.\nAbout e Source Code: fonte, créditos e o código-fonte completo embutido.\n\nFerramentas: flexdashboard · leaflet · plotly · DT · tidyverse\n\n\n\nPágina “World Map” do dashboard, com dados de março de 2022.\n\n\nAbrir o dashboard ↗\nO arquivo tem cerca de 44 MB porque carrega todos os dados embutidos, então demora alguns segundos para abrir.\nPublicado originalmente no RPubs; última atualização em 29/03/2022."
+  },
+  {
+    "objectID": "projetos/covid-bahia/index.html",
+    "href": "projetos/covid-bahia/index.html",
+    "title": "COVID-19 nos municípios da Bahia",
+    "section": "",
+    "text": "Retrato das primeiras semanas da pandemia na Bahia, com dados da Secretaria de Saúde do Estado (via pacote coronabr).\nO que tem dentro\nFerramentas: geobr · sf · leaflet + leaflet.extras · DT · ggrepel · deSolve"
+  },
+  {
+    "objectID": "projetos/covid-bahia/index.html#relatório-original",
+    "href": "projetos/covid-bahia/index.html#relatório-original",
+    "title": "COVID-19 nos municípios da Bahia",
+    "section": "Relatório original",
+    "text": "Relatório original\n\n\nAbrir em tela cheia ↗\nPublicado originalmente no RPubs em abril de 2020."
+  },
+  {
+    "objectID": "projetos/ahp-gaussiano/index.html",
+    "href": "projetos/ahp-gaussiano/index.html",
+    "title": "AHP Gaussiano passo a passo",
+    "section": "",
+    "text": "Reproduzível\nProtótipo do método AHP Gaussiano (metodologia de Marcos dos Santos) que deu origem ao pacote AHPGaussian. Exemplo: escolher entre três celulares usando quatro critérios.\nA ideia do método: o peso de cada critério vem da dispersão das alternativas nele (coeficiente de variação). Critério em que todo mundo é parecido pesa pouco. Critério que separa as alternativas pesa muito."
+  },
+  {
+    "objectID": "projetos/ahp-gaussiano/index.html#dados",
+    "href": "projetos/ahp-gaussiano/index.html#dados",
+    "title": "AHP Gaussiano passo a passo",
+    "section": "Dados",
+    "text": "Dados\nmin_max diz se o critério é de custo (min, quanto menor, melhor) ou de benefício (max).\n\nlibrary(dplyr)\nlibrary(tidyr)\nlibrary(ggplot2)\n\ndata &lt;- tribble(\n  ~criteria,       ~Xiaomi, ~Samsung, ~iPhone, ~min_max,\n  \"Custo\",            1500,     1800,    5000, \"min\",\n  \"Camera\",             12,       12,      20, \"max\",\n  \"Armazenamento\",      64,      128,     128, \"max\",\n  \"Bateria\",            24,       18,      10, \"max\"\n)\n\ndata\n\n# A tibble: 4 × 5\n  criteria      Xiaomi Samsung iPhone min_max\n  &lt;chr&gt;          &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt; &lt;chr&gt;  \n1 Custo           1500    1800   5000 min    \n2 Camera            12      12     20 max    \n3 Armazenamento     64     128    128 max    \n4 Bateria           24      18     10 max"
+  },
+  {
+    "objectID": "projetos/ahp-gaussiano/index.html#normalização-e-fator-gaussiano",
+    "href": "projetos/ahp-gaussiano/index.html#normalização-e-fator-gaussiano",
+    "title": "AHP Gaussiano passo a passo",
+    "section": "Normalização e fator gaussiano",
+    "text": "Normalização e fator gaussiano\nCritério de custo vira 1/valor. Depois cada critério é normalizado pela soma, e o fator gaussiano é o coeficiente de variação (sd / mean).\n\ndata2 &lt;- data %&gt;%\n  pivot_longer(cols = -c(1, dim(data)[2])) %&gt;%\n  group_by(criteria) %&gt;%\n  mutate(value = ifelse(min_max == \"min\", 1 / value, value)) %&gt;%\n  mutate(sum  = sum(value),\n         norm = value / sum) %&gt;%\n  mutate(mean   = mean(norm),\n         sd     = sd(norm),\n         factor = sd / mean)\n\ndata2\n\n# A tibble: 12 × 9\n# Groups:   criteria [4]\n   criteria      min_max name         value       sum  norm  mean    sd factor\n   &lt;chr&gt;         &lt;chr&gt;   &lt;chr&gt;        &lt;dbl&gt;     &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;\n 1 Custo         min     Xiaomi    0.000667   0.00142 0.469 0.333 0.171  0.514\n 2 Custo         min     Samsung   0.000556   0.00142 0.391 0.333 0.171  0.514\n 3 Custo         min     iPhone    0.0002     0.00142 0.141 0.333 0.171  0.514\n 4 Camera        max     Xiaomi   12         44       0.273 0.333 0.105  0.315\n 5 Camera        max     Samsung  12         44       0.273 0.333 0.105  0.315\n 6 Camera        max     iPhone   20         44       0.455 0.333 0.105  0.315\n 7 Armazenamento max     Xiaomi   64        320       0.2   0.333 0.115  0.346\n 8 Armazenamento max     Samsung 128        320       0.4   0.333 0.115  0.346\n 9 Armazenamento max     iPhone  128        320       0.4   0.333 0.115  0.346\n10 Bateria       max     Xiaomi   24         52       0.462 0.333 0.135  0.405\n11 Bateria       max     Samsung  18         52       0.346 0.333 0.135  0.405\n12 Bateria       max     iPhone   10         52       0.192 0.333 0.135  0.405"
+  },
+  {
+    "objectID": "projetos/ahp-gaussiano/index.html#pesos-dos-critérios",
+    "href": "projetos/ahp-gaussiano/index.html#pesos-dos-critérios",
+    "title": "AHP Gaussiano passo a passo",
+    "section": "Pesos dos critérios",
+    "text": "Pesos dos critérios\n\nweights &lt;- data2 %&gt;%\n  select(criteria, factor) %&gt;%\n  unique() %&gt;%\n  pivot_wider(names_from = criteria, values_from = factor) %&gt;%\n  pivot_longer(cols = 1:nrow(data), names_to = \"criteria\", values_to = \"factor\") %&gt;%\n  mutate(factor = factor / sum(factor))\n\nweights\n\n# A tibble: 4 × 2\n  criteria      factor\n  &lt;chr&gt;          &lt;dbl&gt;\n1 Custo          0.325\n2 Camera         0.199\n3 Armazenamento  0.219\n4 Bateria        0.256"
+  },
+  {
+    "objectID": "projetos/ahp-gaussiano/index.html#matriz-normalizada",
+    "href": "projetos/ahp-gaussiano/index.html#matriz-normalizada",
+    "title": "AHP Gaussiano passo a passo",
+    "section": "Matriz normalizada",
+    "text": "Matriz normalizada\n\ndata3 &lt;- data2 %&gt;%\n  select(criteria, name, norm) %&gt;%\n  pivot_wider(names_from = name, values_from = norm)\n\ndata3\n\n# A tibble: 4 × 4\n# Groups:   criteria [4]\n  criteria      Xiaomi Samsung iPhone\n  &lt;chr&gt;          &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;\n1 Custo          0.469   0.391  0.141\n2 Camera         0.273   0.273  0.455\n3 Armazenamento  0.2     0.4    0.4  \n4 Bateria        0.462   0.346  0.192"
+  },
+  {
+    "objectID": "projetos/ahp-gaussiano/index.html#ranking-final",
+    "href": "projetos/ahp-gaussiano/index.html#ranking-final",
+    "title": "AHP Gaussiano passo a passo",
+    "section": "Ranking final",
+    "text": "Ranking final\n\nranking &lt;- data3 %&gt;%\n  left_join(weights, by = \"criteria\") %&gt;%\n  pivot_longer(cols = -c(1, dim(data)[2])) %&gt;%\n  mutate(value_factor = factor * value) %&gt;%\n  select(criteria, name, value_factor) %&gt;%\n  group_by(name) %&gt;%\n  mutate(ponderacoes = sum(value_factor)) %&gt;%\n  arrange(name) %&gt;%\n  select(-c(value_factor, criteria)) %&gt;%\n  unique() %&gt;%\n  ungroup() %&gt;%\n  arrange(desc(ponderacoes)) %&gt;%\n  mutate(rank = 1,\n         rank = cumsum(rank))\n\nranking\n\n# A tibble: 3 × 3\n  name    ponderacoes  rank\n  &lt;chr&gt;         &lt;dbl&gt; &lt;dbl&gt;\n1 Xiaomi        0.369     1\n2 Samsung       0.358     2\n3 iPhone        0.273     3\n\n\n\nggplot(ranking, aes(x = ponderacoes, y = reorder(name, ponderacoes))) +\n  geom_col(fill = \"#2e7d32\", width = 0.6) +\n  geom_text(aes(label = round(ponderacoes, 3)), hjust = -0.15) +\n  scale_x_continuous(expand = expansion(mult = c(0, 0.15))) +\n  labs(x = \"Pontuação (AHP Gaussiano)\", y = NULL) +\n  theme_minimal(base_size = 13)\n\n\n\n\n\n\n\nFigura 1: Pontuação final de cada alternativa."
+  },
+  {
+    "objectID": "projetos/ahp-gaussiano/index.html#hoje-com-o-pacote",
+    "href": "projetos/ahp-gaussiano/index.html#hoje-com-o-pacote",
+    "title": "AHP Gaussiano passo a passo",
+    "section": "Hoje, com o pacote",
+    "text": "Hoje, com o pacote\nO mesmo cálculo virou uma função no AHPGaussian:\ninstall.packages(\"AHPGaussian\")\nlibrary(AHPGaussian)\ncp &lt;- ahpgaussian(cellphones)\nplot(cp)\nPublicado originalmente no RPubs em agosto de 2022."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Cid Edson Mendonça Póvoas",
+    "section": "",
+    "text": "Agrônomo pela UESC, com MBA em Data Science e Analytics pela ESALQ/USP. Passei 15 anos em telecomunicações antes de trocar os cabos pelos dados agronômicos. Hoje sou analista de dados na Corteva Agriscience, no time de Agronomia Brasil & Paraguai.\nSou autor do pacote AHPGaussian, que implementa no R o método multicritério AHP Gaussiano criado por Marcos dos Santos."
+  },
+  {
+    "objectID": "index.html#destaques",
+    "href": "index.html#destaques",
+    "title": "Cid Edson Mendonça Póvoas",
+    "section": "Destaques",
+    "text": "Destaques\n\n\n\n\n\n\n\n\nAHP Gaussiano passo a passo\n\n\nO protótipo em tidyverse que virou o pacote AHPGaussian no CRAN.\n\n\n\n\n\n\n\n\n\n\n\n\nDashboard COVID-19: mundo e Brasil\n\n\nFlexdashboard com mapas Leaflet, gráficos Plotly e tabelas interativas, atualizado até março de 2022.\n\n\n\n\n\n\n\n\n\n\n\n\nPrecipitação e relevo de São Paulo\n\n\nChuva média anual, elevação, declividade e aspecto do terreno com WorldClim, SRTM e rayshader.\n\n\n\n\n\nNenhum item correspondente\n\nVer todos os projetos →"
+  },
+  {
+    "objectID": "projetos.html",
+    "href": "projetos.html",
+    "title": "Projetos",
+    "section": "",
+    "text": "Os marcados com Reproduzível têm o código executado pelo próprio site. Os outros são retratos de uma época (dados da pandemia, arquivos locais), então ficam preservados como foram publicados, com o código completo.\n\n\n\n\n\n\n\n\n\n\n\n\nAHP Gaussiano passo a passo\n\n\n\nMulticritério\n\ntidyverse\n\nReproduzível\n\n\n\nO protótipo em tidyverse que virou o pacote AHPGaussian no CRAN.\n\n\n\nago 2022\n\n\n\n\n\n\n\n\n\n\n\n\n\nAnálise de trilha (path analysis)\n\n\n\nEstatística\n\nMelhoramento\n\nlavaan\n\n\n\nCorrelações com significância e efeitos diretos e indiretos entre caracteres, com lavaan e semPlot.\n\n\n\nabr 2022\n\n\n\n\n\n\n\n\n\n\n\n\n\nDashboard COVID-19: mundo e Brasil\n\n\n\nCOVID-19\n\nDashboard\n\nLeaflet\n\nPlotly\n\n\n\nFlexdashboard com mapas Leaflet, gráficos Plotly e tabelas interativas, atualizado até março de 2022.\n\n\n\nmar 2022\n\n\n\n\n\n\n\n\n\n\n\n\n\nPrecipitação e relevo de São Paulo\n\n\n\nGeoprocessamento\n\nClima\n\nRelevo\n\nggplot2\n\n\n\nChuva média anual, elevação, declividade e aspecto do terreno com WorldClim, SRTM e rayshader.\n\n\n\njul 2021\n\n\n\n\n\n\n\n\n\n\n\nTestes não paramétricos em experimentos agrícolas\n\n\n\nEstatística experimental\n\nAgronomia\n\nReproduzível\n\n\n\nSinal, Mann-Whitney, Kruskal-Wallis, Friedman e Spearman resolvendo 6 exercícios de estatística experimental.\n\n\n\nago 2020\n\n\n\n\n\n\n\n\n\n\n\n\n\nMédia móvel de COVID-19: Brasil, Bahia e Ilhéus\n\n\n\nCOVID-19\n\nSéries temporais\n\nggplot2\n\n\n\nCasos diários e média móvel de 7 dias em três escalas: país, estado e município, até julho de 2020.\n\n\n\njul 2020\n\n\n\n\n\n\n\n\n\n\n\nk-means e PCA: estados americanos\n\n\n\nMachine Learning\n\nMultivariada\n\nReproduzível\n\n\n\nQuantos grupos existem nos dados de criminalidade dos EUA? Silhueta, cotovelo, k-means, dendrograma e PCA.\n\n\n\njul 2020\n\n\n\n\n\n\n\n\n\n\n\n\n\nCOVID-19 nos municípios da Bahia\n\n\n\nCOVID-19\n\nGeoprocessamento\n\nModelagem\n\nLeaflet\n\n\n\nTop 10 municípios, mapas de casos por 100 mil habitantes e um modelo SIR para Ilhéus, em abril de 2020.\n\n\n\nabr 2020\n\n\n\n\n\n\n\n\n\n\n\n\n\nCasos acumulados de COVID-19 no mundo\n\n\n\nCOVID-19\n\nggplot2\n\nVisualização\n\n\n\nCurvas em escala log2 desde o 100º caso: Brasil comparado com China, EUA, Itália, Espanha, Alemanha e Reino Unido.\n\n\n\nabr 2020\n\n\n\n\n\n\n\n\n\n\n\n\n\nCacau no Sul da Bahia\n\n\n\nGeoprocessamento\n\nCacau\n\nCenso Agro\n\nLeaflet\n\n\n\nPés de cacau por município (Censo Agropecuário 2017, IBGE/SIDRA) em mapas estáticos e interativos.\n\n\n\nfev 2020\n\n\n\n\n\n\nNenhum item correspondente"
+  },
+  {
+    "objectID": "projetos/cacau-sul-bahia/index.html",
+    "href": "projetos/cacau-sul-bahia/index.html",
+    "title": "Cacau no Sul da Bahia",
+    "section": "",
+    "text": "Espacialização do número de pés de cacau existentes nos estabelecimentos agropecuários da Bahia, a partir do Censo Agropecuário 2017 (IBGE/SIDRA).\nO que tem dentro\nFerramentas: raster · sf · ggplot2 · tmap · leaflet · readxl"
+  },
+  {
+    "objectID": "projetos/cacau-sul-bahia/index.html#relatório-original",
+    "href": "projetos/cacau-sul-bahia/index.html#relatório-original",
+    "title": "Cacau no Sul da Bahia",
+    "section": "Relatório original",
+    "text": "Relatório original\nOs shapefiles e a planilha do SIDRA estavam no meu computador, então o relatório fica preservado como foi publicado.\n\n\nAbrir em tela cheia ↗\nPublicado originalmente no RPubs em fevereiro de 2020."
+  },
+  {
+    "objectID": "projetos/covid-casos-acumulados/index.html",
+    "href": "projetos/covid-casos-acumulados/index.html",
+    "title": "Casos acumulados de COVID-19 no mundo",
+    "section": "",
+    "text": "O gráfico que todo mundo acompanhava em abril de 2020, refeito em R: dias desde o 100º caso confirmado no eixo x e casos acumulados em escala log2 no eixo y, com os países de interesse destacados e o resto em cinza.\nDados do ECDC (European Centre for Disease Prevention and Control) via pacote covdata, até 10/04/2020.\nFerramentas: covdata · ggplot2 · ggrepel · paletteer"
+  },
+  {
+    "objectID": "projetos/covid-casos-acumulados/index.html#relatório-original",
+    "href": "projetos/covid-casos-acumulados/index.html#relatório-original",
+    "title": "Casos acumulados de COVID-19 no mundo",
+    "section": "Relatório original",
+    "text": "Relatório original\n\n\nAbrir em tela cheia ↗\nPublicado originalmente no RPubs em abril de 2020."
+  },
+  {
+    "objectID": "projetos/covid-media-movel/index.html",
+    "href": "projetos/covid-media-movel/index.html",
+    "title": "Média móvel de COVID-19: Brasil, Bahia e Ilhéus",
+    "section": "",
+    "text": "Passo a passo de como sair dos casos acumulados para a média móvel de 7 dias, que suaviza o efeito de fim de semana nas notificações.\nO que tem dentro\nFerramentas: tidyverse · ggplot2"
+  },
+  {
+    "objectID": "projetos/covid-media-movel/index.html#relatório-original",
+    "href": "projetos/covid-media-movel/index.html#relatório-original",
+    "title": "Média móvel de COVID-19: Brasil, Bahia e Ilhéus",
+    "section": "Relatório original",
+    "text": "Relatório original\n\n\nAbrir em tela cheia ↗\nPublicado originalmente no RPubs em julho de 2020."
+  },
+  {
+    "objectID": "projetos/path-analysis/index.html",
+    "href": "projetos/path-analysis/index.html",
+    "title": "Análise de trilha (path analysis)",
+    "section": "",
+    "text": "Análise de trilha sobre o conjunto de exemplo de um curso do programa Genes: cinco caracteres (A a E), com A como variável principal.\nO que tem dentro\nFerramentas: lavaan · semPlot · Hmisc · GGally · kableExtra"
+  },
+  {
+    "objectID": "projetos/path-analysis/index.html#relatório-original",
+    "href": "projetos/path-analysis/index.html#relatório-original",
+    "title": "Análise de trilha (path analysis)",
+    "section": "Relatório original",
+    "text": "Relatório original\nOs dados vinham de um arquivo local do curso, então o relatório fica preservado como foi publicado.\n\n\nAbrir em tela cheia ↗\nPublicado originalmente no RPubs em abril de 2022."
+  },
+  {
+    "objectID": "projetos/testes-nao-parametricos/index.html",
+    "href": "projetos/testes-nao-parametricos/index.html",
+    "title": "Testes não paramétricos em experimentos agrícolas",
+    "section": "",
+    "text": "Reproduzível\nSeis exercícios (17.24 a 17.29) do livro Estatística Experimental Aplicada às Ciências Agrárias (Ferreira, 2018), resolvidos com rstatix e ggpubr. Cada um começa checando normalidade e homogeneidade e termina num gráfico pronto pra publicação.\nlibrary(dplyr)\nlibrary(knitr)\nlibrary(ggpubr)\nlibrary(rstatix)"
+  },
+  {
+    "objectID": "projetos/testes-nao-parametricos/index.html#teste-do-sinal-amostras-pareadas",
+    "href": "projetos/testes-nao-parametricos/index.html#teste-do-sinal-amostras-pareadas",
+    "title": "Testes não paramétricos em experimentos agrícolas",
+    "section": "17.24 · Teste do sinal (amostras pareadas)",
+    "text": "17.24 · Teste do sinal (amostras pareadas)\nPeso de plantas daninhas em parcelas controle e tratadas.\n\ndf &lt;- data.frame(\n  trat = c(rep(\"Controle\", 10), rep(\"Tratada\", 10)),\n  parcela = rep(1:10, 2),\n  resp = c(115.4, 121, 112.3, 78.7, 65.6, 213.5, 157.5, 80.7, 142.8, 100.3,\n           98.4, 73.6, 65.9, 42.1, 77.2, 104.0, 82.8, 59.4, 102.6, 53.7)\n)\ndf$trat &lt;- as.factor(df$trat)\n\nggdensity(df$resp, fill = \"lightgray\")\nggqqplot(df$resp)\n\n\n\n\n\n\n\n\n\n\n\ndf %&gt;% group_by(trat) %&gt;% shapiro_test(resp) %&gt;% kable()\n\n\n\n\ntrat\nvariable\nstatistic\np\n\n\n\n\nControle\nresp\n0.9269365\n0.4184447\n\n\nTratada\nresp\n0.9497315\n0.6653243\n\n\n\n\nbartlett.test(resp ~ trat, data = df)\n\n\n    Bartlett test of homogeneity of variances\n\ndata:  resp by trat\nBartlett's K-squared = 4.1299, df = 1, p-value = 0.04213\n\ndf %&gt;% levene_test(resp ~ trat) %&gt;% kable()\n\n\n\n\ndf1\ndf2\nstatistic\np\n\n\n\n\n1\n18\n2.029988\n0.1713302\n\n\n\n\ntab &lt;- df %&gt;%\n  group_by(trat) %&gt;%\n  get_summary_stats(resp, type = \"mean_sd\") %&gt;%\n  as.data.frame()\ntab %&gt;% kable()\n\n\n\n\ntrat\nvariable\nn\nmean\nsd\n\n\n\n\nControle\nresp\n10\n118.78\n43.884\n\n\nTratada\nresp\n10\n75.97\n21.268\n\n\n\n\ntab %&gt;%\n  summarise(reducao.com.tratamento = paste(round((1 - (min(mean) / max(mean))) * 100, 2), \"%\")) %&gt;%\n  kable()\n\n\n\n\nreducao.com.tratamento\n\n\n\n\n36.04 %\n\n\n\n\n\n\nstat.test &lt;- df %&gt;% pairwise_sign_test(resp ~ trat)\nstat.test %&gt;% kable()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n.y.\ngroup1\ngroup2\nn1\nn2\nstatistic\ndf\np\np.adj\np.adj.signif\n\n\n\n\nresp\nControle\nTratada\n10\n10\n9\n10\n0.021\n0.021\n*\n\n\n\n\nbxp &lt;- ggpaired(df, x = \"trat\", y = \"resp\", color = \"trat\",\n                ylab = \"Peso (g) de Plantas Daninhas\", xlab = \"\",\n                label = TRUE, repel = TRUE, palette = \"Dark2\") +\n  theme_pubr(legend = \"none\")\n\nstat.test &lt;- stat.test %&gt;% add_xy_position(x = \"trat\")\n\nbxp + stat_pvalue_manual(stat.test) +\n  labs(subtitle = get_test_label(stat.test, detailed = TRUE))"
+  },
+  {
+    "objectID": "projetos/testes-nao-parametricos/index.html#mann-whitney-duas-variedades",
+    "href": "projetos/testes-nao-parametricos/index.html#mann-whitney-duas-variedades",
+    "title": "Testes não paramétricos em experimentos agrícolas",
+    "section": "17.25 · Mann-Whitney (duas variedades)",
+    "text": "17.25 · Mann-Whitney (duas variedades)\nProdução de duas variedades.\n\ndf &lt;- data.frame(\n  stringsAsFactors = TRUE,\n  var = c(rep(\"A\", 14), rep(\"B\", 15)),\n  prod = c(4.2, 3.5, 4.2, 5.8, 2.8, 4.8, 3.3, 5.1, 3.7, 2.5, 4.7, 5.9, 4.2, 5.2,\n           4.3, 2.5, 5.1, 1.8, 3.6, 3.8, 3.5, 4, 4.5, 4.5, 5.2, 4.1, 2.2, 1.7, 5)\n)\n\ndf %&gt;% group_by(var) %&gt;% shapiro_test(prod) %&gt;% kable()\n\n\n\n\nvar\nvariable\nstatistic\np\n\n\n\n\nA\nprod\n0.9700240\n0.8769761\n\n\nB\nprod\n0.9115877\n0.1432172\n\n\n\n\ndf %&gt;% levene_test(prod ~ var) %&gt;% kable()\n\n\n\n\ndf1\ndf2\nstatistic\np\n\n\n\n\n1\n27\n0.1108677\n0.7417302\n\n\n\n\ndf %&gt;% group_by(var) %&gt;% get_summary_stats(prod, type = \"median_iqr\") %&gt;% kable()\n\n\n\n\nvar\nvariable\nn\nmedian\niqr\n\n\n\n\nA\nprod\n14\n4.2\n1.475\n\n\nB\nprod\n15\n4.0\n1.500\n\n\n\n\n\n\nbxp &lt;- ggboxplot(df, x = \"var\", y = \"prod\", color = \"var\", palette = \"jco\",\n                 ylab = \"Produção (kg)\", xlab = \"Variedade\",\n                 add = \"jitter\", bxp.errorbar = TRUE)\n\nstat.test &lt;- df %&gt;% wilcox_test(prod ~ var) %&gt;% add_significance()\nstat.test %&gt;% kable()\n\n\n\n\n.y.\ngroup1\ngroup2\nn1\nn2\nstatistic\np\np.signif\n\n\n\n\nprod\nA\nB\n14\n15\n131\n0.265\nns\n\n\n\n\ndf %&gt;% wilcox_effsize(prod ~ var) %&gt;% kable()\n\n\n\n\n.y.\ngroup1\ngroup2\neffsize\nn1\nn2\nmagnitude\n\n\n\n\nprod\nA\nB\n0.2109486\n14\n15\nsmall\n\n\n\n\nstat.test &lt;- stat.test %&gt;% add_xy_position(x = \"var\")\nbxp + stat_pvalue_manual(stat.test) +\n  labs(subtitle = get_test_label(stat.test, detailed = TRUE)) +\n  theme_pubr(legend = \"none\")"
+  },
+  {
+    "objectID": "projetos/testes-nao-parametricos/index.html#mann-whitney-com-tamanho-de-efeito",
+    "href": "projetos/testes-nao-parametricos/index.html#mann-whitney-com-tamanho-de-efeito",
+    "title": "Testes não paramétricos em experimentos agrícolas",
+    "section": "17.26 · Mann-Whitney com tamanho de efeito",
+    "text": "17.26 · Mann-Whitney com tamanho de efeito\nPeso de plântulas de milho, controle vs. tratada.\n\ndf &lt;- data.frame(\n  stringsAsFactors = TRUE,\n  parcela = rep(1:8, 2),\n  trat = c(rep(\"controle\", 8), rep(\"tratada\", 8)),\n  resp = c(103.7, 88.5, 75.4, 97.8, 93.2, 81.4, 78.1, 105.4,\n           98.7, 112.4, 117.3, 102.5, 114.3, 116.4, 107.8, 104.3)\n)\n\ntab &lt;- df %&gt;%\n  group_by(trat) %&gt;%\n  get_summary_stats(resp, type = \"common\") %&gt;%\n  as.data.frame()\ntab %&gt;% kable()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ntrat\nvariable\nn\nmin\nmax\nmedian\niqr\nmean\nsd\nse\nci\n\n\n\n\ncontrole\nresp\n8\n75.4\n105.4\n90.85\n18.700\n90.438\n11.498\n4.065\n9.612\n\n\ntratada\nresp\n8\n98.7\n117.3\n110.10\n10.975\n109.213\n6.916\n2.445\n5.782\n\n\n\n\ntab %&gt;%\n  summarise(ganho = paste(round((max(mean) - min(mean)) / min(mean) * 100, 2), \"%\")) %&gt;%\n  kable()\n\n\n\n\nganho\n\n\n\n\n20.76 %\n\n\n\n\n\n\nstat.test &lt;- df %&gt;%\n  wilcox_test(resp ~ trat, detailed = TRUE) %&gt;%\n  add_significance()\nstat.test %&gt;% kable()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nestimate\n.y.\ngroup1\ngroup2\nn1\nn2\nstatistic\np\nconf.low\nconf.high\nmethod\nalternative\np.signif\n\n\n\n\n-19.25\nresp\ncontrole\ntratada\n8\n8\n5\n0.00295\n-29.7\n-8.7\nWilcoxon\ntwo.sided\n**\n\n\n\n\ndf %&gt;% wilcox_effsize(resp ~ trat) %&gt;% kable()\n\n\n\n\n.y.\ngroup1\ngroup2\neffsize\nn1\nn2\nmagnitude\n\n\n\n\nresp\ncontrole\ntratada\n0.7088918\n8\n8\nlarge\n\n\n\n\nbxp &lt;- ggboxplot(df, x = \"trat\", y = \"resp\", color = \"trat\",\n                 ylab = \"Peso (g) Plântula de Milho\", xlab = \"\", add = \"jitter\",\n                 palette = \"Dark2\", bxp.errorbar = TRUE) +\n  theme_pubr(legend = \"none\")\n\nstat.test &lt;- stat.test %&gt;% add_xy_position(x = \"trat\")\nbxp + stat_pvalue_manual(stat.test) +\n  labs(subtitle = get_test_label(stat.test, detailed = TRUE),\n       caption = get_pwc_label(stat.test))"
+  },
+  {
+    "objectID": "projetos/testes-nao-parametricos/index.html#kruskal-wallis-dunn",
+    "href": "projetos/testes-nao-parametricos/index.html#kruskal-wallis-dunn",
+    "title": "Testes não paramétricos em experimentos agrícolas",
+    "section": "17.27 · Kruskal-Wallis + Dunn",
+    "text": "17.27 · Kruskal-Wallis + Dunn\nNúmero de pencas por cacho de banana conforme o peso do rizoma plantado.\n\ndf &lt;- data.frame(\n  trat = rep(c(\"Rizoma 1kg\", \"Rizoma 2kg\", \"Rizoma 3kg\"), each = 5),\n  r = rep(as.character(1:5), 3),\n  resp = c(7.2, 8.4, 8.2, 8.4, 7.8,\n           8.4, 8.8, 8.6, 9.7, 9.2,\n           9.0, 9.3, 9.0, 9.9, 10.1)\n)\ndf$trat &lt;- as.factor(df$trat)\n\ndf %&gt;% group_by(trat) %&gt;% get_summary_stats(resp, type = \"mean\") %&gt;% kable()\n\n\n\n\ntrat\nvariable\nn\nmean\n\n\n\n\nRizoma 1kg\nresp\n5\n8.00\n\n\nRizoma 2kg\nresp\n5\n8.94\n\n\nRizoma 3kg\nresp\n5\n9.46\n\n\n\n\ndf %&gt;% group_by(trat) %&gt;% shapiro_test(resp) %&gt;% kable()\n\n\n\n\ntrat\nvariable\nstatistic\np\n\n\n\n\nRizoma 1kg\nresp\n0.8539288\n0.2072593\n\n\nRizoma 2kg\nresp\n0.9494145\n0.7330048\n\n\nRizoma 3kg\nresp\n0.8548712\n0.2104124\n\n\n\n\ndf %&gt;% levene_test(resp ~ trat) %&gt;% kable()\n\n\n\n\ndf1\ndf2\nstatistic\np\n\n\n\n\n2\n12\n0.0169014\n0.983264\n\n\n\n\n\n\nres.kruskal &lt;- df %&gt;% kruskal_test(resp ~ trat)\ndf %&gt;% kruskal_effsize(resp ~ trat) %&gt;% kable()\n\n\n\n\n.y.\nn\neffsize\nmethod\nmagnitude\n\n\n\n\nresp\n15\n0.6674474\neta2[H]\nlarge\n\n\n\n\npwc2 &lt;- df %&gt;%\n  dunn_test(resp ~ trat, p.adjust.method = \"bonferroni\") %&gt;%\n  add_significance() %&gt;%\n  add_xy_position(x = \"trat\")\n\nggboxplot(df, x = \"trat\", y = \"resp\", color = \"trat\", palette = \"jco\",\n          bxp.errorbar = TRUE, add = \"jitter\") +\n  stat_pvalue_manual(pwc2, hide.ns = TRUE) +\n  labs(subtitle = get_test_label(res.kruskal, detailed = TRUE),\n       caption = get_pwc_label(pwc2)) +\n  theme_pubr(legend = \"none\") +\n  ylab(\"Número de pencas por cacho\") +\n  xlab(\"\")"
+  },
+  {
+    "objectID": "projetos/testes-nao-parametricos/index.html#friedman-blocos",
+    "href": "projetos/testes-nao-parametricos/index.html#friedman-blocos",
+    "title": "Testes não paramétricos em experimentos agrícolas",
+    "section": "17.28 · Friedman (blocos)",
+    "text": "17.28 · Friedman (blocos)\nProdução de quatro variedades de cana em seis blocos.\n\ndf &lt;- data.frame(\n  stringsAsFactors = TRUE,\n  blo = rep(paste0(\"b\", 1:6), 4),\n  var = rep(c(\"Co 419\", \"Co 421\", \"CB-4170\", \"CB-4176\"), each = 6),\n  resp = c(110.6, 119.5, 120.1, 105.3, 130.8, 138.1,\n           116.7, 128.4, 131.5, 114.8, 146.8, 155.5,\n           140.3, 150, 150.9, 144.7, 153.9, 156.9,\n           143.4, 153.8, 151.5, 144.1, 154.6, 159.3)\n)\n\nres.fried &lt;- df %&gt;% friedman_test(resp ~ var | blo)\nres.fried %&gt;% kable()\n\n\n\n\n.y.\nn\nstatistic\ndf\np\nmethod\n\n\n\n\nresp\n6\n17\n3\n0.0007067\nFriedman test\n\n\n\n\ndf %&gt;% friedman_effsize(resp ~ var | blo) %&gt;% kable()\n\n\n\n\n.y.\nn\neffsize\nmethod\nmagnitude\n\n\n\n\nresp\n6\n0.9444444\nKendall W\nlarge\n\n\n\n\n\n\npwc &lt;- df %&gt;%\n  wilcox_test(resp ~ var, p.adjust.method = \"bonferroni\") %&gt;%\n  add_significance() %&gt;%\n  add_xy_position(x = \"var\")\n\nggboxplot(df, x = \"var\", y = \"resp\", add = \"jitter\", color = \"var\", palette = \"jco\",\n          xlab = \"\", ylab = \"Produção (t/ha)\") +\n  theme_pubr(legend = \"none\") +\n  stat_pvalue_manual(pwc, hide.ns = TRUE) +\n  labs(subtitle = get_test_label(res.fried, detailed = TRUE),\n       caption = get_pwc_label(pwc))"
+  },
+  {
+    "objectID": "projetos/testes-nao-parametricos/index.html#correlação-de-spearman",
+    "href": "projetos/testes-nao-parametricos/index.html#correlação-de-spearman",
+    "title": "Testes não paramétricos em experimentos agrícolas",
+    "section": "17.29 · Correlação de Spearman",
+    "text": "17.29 · Correlação de Spearman\nDAP medido com sonda Pressler vs. seções transversais do tronco.\n\ndf &lt;- data.frame(\n  x = c(0.602, 0.636, 0.604, 0.548, 0.59, 0.592, 0.625, 0.641, 0.606, 0.502, 0.588, 0.594, 0.626),\n  y = c(0.619, 0.62, 0.62, 0.538, 0.616, 0.601, 0.664, 0.652, 0.579, 0.501, 0.59, 0.622, 0.606)\n)\n\ndf %&gt;% cor_test(method = \"spearman\", conf.level = 0.95) %&gt;% add_significance() %&gt;% kable()\n\n\n\n\nvar1\nvar2\ncor\nstatistic\np\nmethod\np.signif\n\n\n\n\nx\ny\n0.68\n115.6586\n0.0102\nSpearman\n*\n\n\n\n\nggscatter(df, x = \"x\", y = \"y\",\n          add = \"reg.line\", conf.int = TRUE,\n          cor.coef = TRUE, cor.method = \"spearman\",\n          xlab = \"DAP (Sonda Pressler)\", ylab = \"DAP (Seções transversais do tronco)\")"
+  },
+  {
+    "objectID": "projetos/testes-nao-parametricos/index.html#referência",
+    "href": "projetos/testes-nao-parametricos/index.html#referência",
+    "title": "Testes não paramétricos em experimentos agrícolas",
+    "section": "Referência",
+    "text": "Referência\nFerreira, P. V. (2018). Estatística Experimental Aplicada às Ciências Agrárias. Viçosa: Editora UFV.\nPublicado originalmente no RPubs em agosto de 2020."
+  }
+]
