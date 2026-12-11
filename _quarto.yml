@@ -1,0 +1,47 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "projetos/*/index.qmd"
+  resources:
+    - "projetos/*/original.html"
+
+lang: pt
+
+website:
+  title: "Cid Póvoas"
+  site-url: "https://cidedson.github.io/portfolio"
+  description: "Agronomia, estatística e ciência de dados em R."
+  favicon: favicon.svg
+  open-graph: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Início
+      - href: projetos.qmd
+        text: Projetos
+      - href: sobre.qmd
+        text: Sobre
+    right:
+      - icon: github
+        href: https://github.com/cidedson
+        aria-label: GitHub
+      - icon: instagram
+        href: https://www.instagram.com/cidedson
+        aria-label: Instagram
+  page-footer:
+    center: "Cid Edson Mendonça Póvoas · feito com R e Quarto"
+
+format:
+  html:
+    theme: [cosmo, custom.scss]
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+    date-format: "MMM YYYY"
+
+execute:
+  freeze: auto
+  warning: false
+  message: false

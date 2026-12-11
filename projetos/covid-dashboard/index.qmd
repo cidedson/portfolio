@@ -1,0 +1,26 @@
+---
+title: "Dashboard COVID-19: mundo e Brasil"
+description: "Flexdashboard com mapas Leaflet, gráficos Plotly e tabelas interativas, atualizado até março de 2022."
+date: 2022-03-29
+categories: [COVID-19, Dashboard, Leaflet, Plotly]
+image: thumb.jpg
+---
+
+Painel em `flexdashboard` que acompanhei durante a pandemia, com dados do repositório da Johns Hopkins University (CSSE). A base foi o tutorial de Yanchang Zhao (RDataMining, 2020), que expandi com páginas próprias para o Brasil e comparações entre países.
+
+**O que tem dentro**
+
+- **Data:** base por país com casos, óbitos, população e taxas por habitante, com filtros e exportação para CSV/Excel.
+- **World:** mapa mundial, taxa de mortalidade, casos, ranking em barras, casos por milhão de habitantes e curvas em escala log.
+- **Brazil** e **Compare:** o recorte brasileiro e comparações entre países.
+- **About** e **Source Code:** fonte, créditos e o código-fonte completo embutido.
+
+**Ferramentas:** `flexdashboard` · `leaflet` · `plotly` · `DT` · `tidyverse`
+
+![Página "World Map" do dashboard, com dados de março de 2022.](thumb.jpg)
+
+[Abrir o dashboard ↗](original.html){.btn .btn-primary .btn-lg target="_blank"}
+
+O arquivo tem cerca de 44 MB porque carrega todos os dados embutidos, então demora alguns segundos para abrir.
+
+*Publicado originalmente no RPubs; última atualização em 29/03/2022.*

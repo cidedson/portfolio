@@ -1,0 +1,27 @@
+---
+title: "Análise de trilha (path analysis)"
+description: "Correlações com significância e efeitos diretos e indiretos entre caracteres, com lavaan e semPlot."
+date: 2022-04-28
+categories: [Estatística, Melhoramento, lavaan]
+image: thumb.jpg
+---
+
+Análise de trilha sobre o conjunto de exemplo de um curso do programa Genes: cinco caracteres (A a E), com A como variável principal.
+
+**O que tem dentro**
+
+- Função `corstarsl()` que monta a matriz de correlação de Pearson com estrelas de significância (`Hmisc::rcorr`).
+- Modelo `A ~ B + C + D + E` ajustado com `lavaan`, com coeficientes padronizados e R² = 0,897.
+- Diagrama de trilha com `semPlot` e mapa de correlações com `GGally::ggcorr`.
+
+**Ferramentas:** `lavaan` · `semPlot` · `Hmisc` · `GGally` · `kableExtra`
+
+## Relatório original
+
+Os dados vinham de um arquivo local do curso, então o relatório fica preservado como foi publicado.
+
+<iframe class="original-frame" src="original.html" loading="lazy" title="Relatório original: análise de trilha"></iframe>
+
+[Abrir em tela cheia ↗](original.html){.btn .btn-outline-primary target="_blank"}
+
+*Publicado originalmente no RPubs em abril de 2022.*

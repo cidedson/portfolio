@@ -1,0 +1,33 @@
+/*-- scss:defaults --*/
+$primary: #2e7d32;          // verde agro
+$link-color: #2e7d32;
+$navbar-bg: #1b5e20;
+$navbar-fg: #ffffff;
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$headings-font-weight: 700;
+$code-color: #2e5e31;
+
+/*-- scss:rules --*/
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+.quarto-grid-item .card-title { font-weight: 600; }
+.quarto-grid-item img.thumbnail-image { object-fit: cover; object-position: top; }
+
+.badge-repro {
+  display: inline-block;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  background: rgba(46, 125, 50, .12);
+  color: #1b5e20;
+  font-weight: 600;
+}
+
+.original-frame {
+  width: 100%;
+  height: 80vh;
+  border: 1px solid #dee2e6;
+  border-radius: .5rem;
+}
+
+.hero-sub { font-size: 1.15rem; color: #555; }

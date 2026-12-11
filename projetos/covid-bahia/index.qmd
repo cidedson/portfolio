@@ -1,0 +1,27 @@
+---
+title: "COVID-19 nos municípios da Bahia"
+description: "Top 10 municípios, mapas de casos por 100 mil habitantes e um modelo SIR para Ilhéus, em abril de 2020."
+date: 2020-04-16
+categories: [COVID-19, Geoprocessamento, Modelagem, Leaflet]
+image: thumb.jpg
+---
+
+Retrato das primeiras semanas da pandemia na Bahia, com dados da Secretaria de Saúde do Estado (via pacote `coronabr`).
+
+**O que tem dentro**
+
+- Ranking dos 10 municípios com mais casos: confirmados, casos por 100 mil habitantes, óbitos e letalidade.
+- Mapa de calor e mapas coropléticos interativos dos municípios.
+- Tabela pesquisável com exportação para Excel.
+- Curvas de casos por 100 mil habitantes em escala log, destacando Salvador, Ilhéus, Itabuna, Uruçuca e Ipiaú.
+- **Modelo SIR para Ilhéus**, ajustado com `deSolve` e `optim`. Com os dados de 16/04/2020, estimou R0 = 1,5 e pico em 20/05/2020.
+
+**Ferramentas:** `geobr` · `sf` · `leaflet` + `leaflet.extras` · `DT` · `ggrepel` · `deSolve`
+
+## Relatório original
+
+<iframe class="original-frame" src="original.html" loading="lazy" title="Relatório original: COVID-19 na Bahia"></iframe>
+
+[Abrir em tela cheia ↗](original.html){.btn .btn-outline-primary target="_blank"}
+
+*Publicado originalmente no RPubs em abril de 2020.*

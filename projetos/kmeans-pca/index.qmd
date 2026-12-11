@@ -1,0 +1,110 @@
+---
+title: "k-means e PCA: estados americanos"
+description: "Quantos grupos existem nos dados de criminalidade dos EUA? Silhueta, cotovelo, k-means, dendrograma e PCA."
+date: 2020-07-08
+categories: [Machine Learning, Multivariada, Reproduzível]
+---
+
+<span class="badge-repro">Reproduzível</span>
+
+Agrupamento dos 50 estados americanos pelo conjunto `USArrests` (assassinatos, agressões e estupros por 100 mil habitantes, e % de população urbana). Versão enxuta da análise publicada em julho de 2020.
+
+```{r}
+library(dplyr)
+library(knitr)
+library(factoextra)
+library(FactoMineR)
+library(corrplot)
+```
+
+## Dados e padronização
+
+As variáveis estão em escalas diferentes, então tudo vai pra média 0 e desvio 1 antes do agrupamento.
+
+```{r}
+data("USArrests")
+head(USArrests) %>% kable()
+
+df <- scale(USArrests)
+```
+
+## Número ótimo de clusters
+
+```{r}
+#| layout-ncol: 2
+#| fig-height: 4
+# Silhueta média
+fviz_nbclust(df, kmeans, method = "silhouette")
+
+# Método do cotovelo
+fviz_nbclust(df, kmeans, method = "wss") +
+  geom_vline(xintercept = 4, linetype = 2)
+```
+
+## k-means com 4 grupos
+
+```{r}
+set.seed(123)
+km.res <- kmeans(df, 4, nstart = 25)
+
+km.res$size
+round(km.res$betweenss / km.res$totss * 100, 1)  # % da variação explicada pelos grupos
+
+aggregate(USArrests, by = list(cluster = km.res$cluster), mean) %>% kable(digits = 1)
+```
+
+```{r}
+#| label: fig-clusters
+#| classes: preview-image
+#| fig-width: 9
+#| fig-height: 6
+fviz_cluster(km.res, data = df,
+             geom = "text",
+             ellipse.type = "euclid",
+             star.plot = TRUE,
+             palette = "Dark2",
+             repel = TRUE,
+             ggtheme = theme_minimal())
+```
+
+## Dendrograma
+
+```{r}
+#| fig-width: 10
+#| fig-height: 5
+dista.hc <- hclust(dist(df, method = "euclidean"), method = "ward.D")
+fviz_dend(dista.hc, cex = 0.5, k = 4, palette = "Dark2")
+```
+
+## PCA
+
+```{r}
+km.pca <- PCA(df, graph = FALSE, scale.unit = TRUE)
+get_eigenvalue(km.pca) %>% kable(digits = 2)
+```
+
+```{r}
+#| layout-ncol: 2
+#| fig-height: 4.5
+fviz_eig(km.pca, addlabels = TRUE)
+
+df %>%
+  cor(method = "spearman") %>%
+  corrplot(method = "number", type = "upper", tl.pos = "td")
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+fviz_pca_biplot(km.pca,
+                geom.ind = "point",
+                fill.ind = as.factor(km.res$cluster), col.ind = "black",
+                pointshape = 21, pointsize = 2,
+                palette = "Dark2",
+                addEllipses = TRUE,
+                col.var = "contrib",
+                gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
+                legend.title = list(fill = "Grupo", color = "Contribuição"))
+```
+
+*Publicado originalmente no RPubs em julho de 2020.*

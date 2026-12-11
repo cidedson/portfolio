@@ -1,0 +1,28 @@
+---
+title: "Cacau no Sul da Bahia"
+description: "Pés de cacau por município (Censo Agropecuário 2017, IBGE/SIDRA) em mapas estáticos e interativos."
+date: 2020-02-10
+categories: [Geoprocessamento, Cacau, Censo Agro, Leaflet]
+image: thumb.jpg
+---
+
+Espacialização do número de pés de cacau existentes nos estabelecimentos agropecuários da Bahia, a partir do Censo Agropecuário 2017 (IBGE/SIDRA).
+
+**O que tem dentro**
+
+- Distribuição do número de pés por município (histograma e estatística descritiva).
+- Mapas do estado inteiro e do Sul da Bahia com `sf`, `ggplot2` e `tmap`.
+- Os 10 municípios com mais pés de cacau. Ilhéus lidera, com 25.905 mil pés.
+- Mapa interativo em `leaflet` com popup por município.
+
+**Ferramentas:** `raster` · `sf` · `ggplot2` · `tmap` · `leaflet` · `readxl`
+
+## Relatório original
+
+Os shapefiles e a planilha do SIDRA estavam no meu computador, então o relatório fica preservado como foi publicado.
+
+<iframe class="original-frame" src="original.html" loading="lazy" title="Relatório original: cacau no Sul da Bahia"></iframe>
+
+[Abrir em tela cheia ↗](original.html){.btn .btn-outline-primary target="_blank"}
+
+*Publicado originalmente no RPubs em fevereiro de 2020.*

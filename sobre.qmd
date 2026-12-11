@@ -1,0 +1,76 @@
+---
+title: "Sobre"
+toc: false
+execute:
+  freeze: false
+---
+
+Comecei como estagiário de informática em 2001, fui técnico e depois gerente técnico em telecom, e entrei na Agronomia na UESC, em Ilhéus. No caminho vieram o estágio na CEPLAC, a Mars, a consultoria em dados agrícolas, o MBA em Data Science e Analytics na ESALQ/USP e, desde 2022, a Corteva Agriscience.
+
+O fio que liga tudo é o mesmo: transformar dado bruto em decisão, de preferência em R.
+
+## Linha do tempo
+
+Este gráfico é gerado em R a cada build do site, então a barra de "hoje" anda sozinha.
+
+```{r}
+#| label: cv-timeline
+#| fig-width: 10
+#| fig-height: 8
+#| code-fold: true
+#| code-summary: "Ver o código"
+library(dplyr)
+library(ggplot2)
+
+hoje <- Sys.Date()
+
+# Confere as datas: Anovagro termina na véspera da Corteva (ajusta se seguiu depois).
+cv <- tribble(
+  ~papel,                              ~onde,            ~tipo,         ~inicio,      ~fim,
+  "Bacharelado em Agronomia",          "UESC",           "Formação",    "2015-07-19", "2020-01-27",
+  "Técnico em Segurança do Trabalho",  "IFBA",           "Formação",    "2012-01-01", "2014-03-01",
+  "Analista de Dados",                 "Corteva",        "Experiência", "2022-09-19", as.character(hoje),
+  "Agrônomo · Cientista de Dados",     "Anovagro",       "Experiência", "2021-09-29", "2022-09-18",
+  "Analista de Dados",                 "Consult & Agro", "Experiência", "2020-02-17", "2021-09-28",
+  "Estágio em Agronomia",              "Mars",           "Experiência", "2019-09-23", "2019-12-20",
+  "Estágio em Agronomia",              "CEPLAC",         "Experiência", "2017-06-01", "2018-07-01",
+  "Gerente Técnico",                   "CSM Telecom",    "Experiência", "2010-07-01", "2015-07-01",
+  "Técnico em Telecom",                "CSM Telecom",    "Experiência", "2005-04-01", "2010-07-01",
+  "Técnico em Telecom",                "TeleData",       "Experiência", "2002-06-01", "2004-02-01",
+  "Estágio",                           "BitWay",         "Experiência", "2001-03-01", "2001-09-01",
+  "R",                                 "Avançado",       "Habilidades", "2016-01-01", as.character(hoje),
+  "Excel",                             "Avançado",       "Habilidades", "2000-01-01", as.character(hoje),
+  "Power BI",                          "Intermediário",  "Habilidades", "2018-01-01", as.character(hoje),
+  "ArcGIS",                            "Intermediário",  "Habilidades", "2016-01-01", as.character(hoje),
+  "Desenvolvedor Web",                 "Ação Ilhéus",    "Voluntariado","2008-01-01", "2012-01-01",
+  "Estágio",                           "NUPER",          "Voluntariado","2017-05-01", "2018-04-01"
+) |>
+  mutate(
+    inicio = as.Date(inicio),
+    fim    = as.Date(fim),
+    meio   = inicio + (fim - inicio) / 2,
+    tipo   = factor(tipo, levels = c("Formação", "Experiência", "Habilidades", "Voluntariado")),
+    linha  = paste(papel, "·", onde)
+  ) |>
+  arrange(tipo, inicio) |>
+  mutate(linha = factor(linha, levels = rev(unique(linha))))
+
+ggplot(cv, aes(y = linha, colour = tipo)) +
+  geom_segment(aes(x = inicio, xend = fim, yend = linha), linewidth = 6, lineend = "round") +
+  geom_vline(xintercept = hoje, linetype = "dotted", colour = "grey40") +
+  facet_grid(tipo ~ ., scales = "free_y", space = "free_y") +
+  scale_colour_manual(values = c("#1b5e20", "#2e7d32", "#66bb6a", "#a5d6a7"), guide = "none") +
+  scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
+  labs(x = NULL, y = NULL, title = "Curriculum Vitae Timeline", subtitle = "Cid Edson Póvoas") +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.minor = element_blank(),
+    panel.grid.major.y = element_blank(),
+    strip.text.y = element_text(angle = 0, face = "bold", hjust = 0),
+    plot.title.position = "plot"
+  )
+```
+
+## Contato
+
+[GitHub](https://github.com/cidedson) · [ORCID](https://orcid.org/0000-0002-0774-1421) · [Instagram](https://www.instagram.com/cidedson)

@@ -1,0 +1,28 @@
+---
+title: "Precipitação e relevo de São Paulo"
+description: "Chuva média anual, elevação, declividade e aspecto do terreno com WorldClim, SRTM e rayshader."
+date: 2021-07-01
+categories: [Geoprocessamento, Clima, Relevo, ggplot2]
+image: thumb.jpg
+---
+
+Mapas climáticos e de relevo do estado de São Paulo, montados só com dados públicos. O script é parametrizado: trocando `STATE <- "SP"` dá pra gerar o mesmo conjunto de mapas para outro estado.
+
+**O que tem dentro**
+
+- Precipitação média anual (WorldClim, 2,5') em grade e agregada por município com `exactextractr`.
+- Precipitação mês a mês.
+- Elevação (SRTM 90 m), declividade e aspecto do terreno com `terra`.
+- Modelo digital de elevação sombreado com `rayshader`.
+
+**Ferramentas:** `geobr` · `raster` · `terra` · `exactextractr` · `ggspatial` · `rayshader`
+
+## Relatório original
+
+Para rodar de novo hoje, o `raster::getData()` precisa ser trocado pelo pacote `geodata`. Até lá, o relatório fica preservado como foi publicado.
+
+<iframe class="original-frame" src="original.html" loading="lazy" title="Relatório original: precipitação e relevo de São Paulo"></iframe>
+
+[Abrir em tela cheia ↗](original.html){.btn .btn-outline-primary target="_blank"}
+
+*Publicado originalmente no RPubs em 2021.*

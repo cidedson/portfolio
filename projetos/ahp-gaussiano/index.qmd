@@ -1,0 +1,120 @@
+---
+title: "AHP Gaussiano passo a passo"
+description: "O protótipo em tidyverse que virou o pacote AHPGaussian no CRAN."
+date: 2022-08-28
+categories: [Multicritério, tidyverse, Reproduzível]
+---
+
+<span class="badge-repro">Reproduzível</span>
+
+Protótipo do método AHP Gaussiano (metodologia de Marcos dos Santos) que deu origem ao pacote [AHPGaussian](https://CRAN.R-project.org/package=AHPGaussian). Exemplo: escolher entre três celulares usando quatro critérios.
+
+A ideia do método: o peso de cada critério vem da dispersão das alternativas nele (coeficiente de variação). Critério em que todo mundo é parecido pesa pouco. Critério que separa as alternativas pesa muito.
+
+## Dados
+
+`min_max` diz se o critério é de custo (`min`, quanto menor, melhor) ou de benefício (`max`).
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+data <- tribble(
+  ~criteria,       ~Xiaomi, ~Samsung, ~iPhone, ~min_max,
+  "Custo",            1500,     1800,    5000, "min",
+  "Camera",             12,       12,      20, "max",
+  "Armazenamento",      64,      128,     128, "max",
+  "Bateria",            24,       18,      10, "max"
+)
+
+data
+```
+
+## Normalização e fator gaussiano
+
+Critério de custo vira `1/valor`. Depois cada critério é normalizado pela soma, e o fator gaussiano é o coeficiente de variação (`sd / mean`).
+
+```{r}
+data2 <- data %>%
+  pivot_longer(cols = -c(1, dim(data)[2])) %>%
+  group_by(criteria) %>%
+  mutate(value = ifelse(min_max == "min", 1 / value, value)) %>%
+  mutate(sum  = sum(value),
+         norm = value / sum) %>%
+  mutate(mean   = mean(norm),
+         sd     = sd(norm),
+         factor = sd / mean)
+
+data2
+```
+
+## Pesos dos critérios
+
+```{r}
+weights <- data2 %>%
+  select(criteria, factor) %>%
+  unique() %>%
+  pivot_wider(names_from = criteria, values_from = factor) %>%
+  pivot_longer(cols = 1:nrow(data), names_to = "criteria", values_to = "factor") %>%
+  mutate(factor = factor / sum(factor))
+
+weights
+```
+
+## Matriz normalizada
+
+```{r}
+data3 <- data2 %>%
+  select(criteria, name, norm) %>%
+  pivot_wider(names_from = name, values_from = norm)
+
+data3
+```
+
+## Ranking final
+
+```{r}
+ranking <- data3 %>%
+  left_join(weights, by = "criteria") %>%
+  pivot_longer(cols = -c(1, dim(data)[2])) %>%
+  mutate(value_factor = factor * value) %>%
+  select(criteria, name, value_factor) %>%
+  group_by(name) %>%
+  mutate(ponderacoes = sum(value_factor)) %>%
+  arrange(name) %>%
+  select(-c(value_factor, criteria)) %>%
+  unique() %>%
+  ungroup() %>%
+  arrange(desc(ponderacoes)) %>%
+  mutate(rank = 1,
+         rank = cumsum(rank))
+
+ranking
+```
+
+```{r}
+#| label: fig-ranking
+#| fig-cap: "Pontuação final de cada alternativa."
+#| fig-width: 7
+#| fig-height: 3.5
+ggplot(ranking, aes(x = ponderacoes, y = reorder(name, ponderacoes))) +
+  geom_col(fill = "#2e7d32", width = 0.6) +
+  geom_text(aes(label = round(ponderacoes, 3)), hjust = -0.15) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.15))) +
+  labs(x = "Pontuação (AHP Gaussiano)", y = NULL) +
+  theme_minimal(base_size = 13)
+```
+
+## Hoje, com o pacote
+
+O mesmo cálculo virou uma função no [AHPGaussian](https://cidedson.github.io/ahpgaussian/):
+
+```r
+install.packages("AHPGaussian")
+library(AHPGaussian)
+cp <- ahpgaussian(cellphones)
+plot(cp)
+```
+
+*Publicado originalmente no RPubs em agosto de 2022.*

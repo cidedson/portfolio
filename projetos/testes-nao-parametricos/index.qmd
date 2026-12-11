@@ -1,0 +1,240 @@
+---
+title: "Testes não paramétricos em experimentos agrícolas"
+description: "Sinal, Mann-Whitney, Kruskal-Wallis, Friedman e Spearman resolvendo 6 exercícios de estatística experimental."
+date: 2020-08-07
+categories: [Estatística experimental, Agronomia, Reproduzível]
+---
+
+<span class="badge-repro">Reproduzível</span>
+
+Seis exercícios (17.24 a 17.29) do livro *Estatística Experimental Aplicada às Ciências Agrárias* (Ferreira, 2018), resolvidos com `rstatix` e `ggpubr`. Cada um começa checando normalidade e homogeneidade e termina num gráfico pronto pra publicação.
+
+```{r}
+library(dplyr)
+library(knitr)
+library(ggpubr)
+library(rstatix)
+```
+
+## 17.24 · Teste do sinal (amostras pareadas)
+
+Peso de plantas daninhas em parcelas controle e tratadas.
+
+```{r}
+df <- data.frame(
+  trat = c(rep("Controle", 10), rep("Tratada", 10)),
+  parcela = rep(1:10, 2),
+  resp = c(115.4, 121, 112.3, 78.7, 65.6, 213.5, 157.5, 80.7, 142.8, 100.3,
+           98.4, 73.6, 65.9, 42.1, 77.2, 104.0, 82.8, 59.4, 102.6, 53.7)
+)
+df$trat <- as.factor(df$trat)
+```
+
+```{r}
+#| layout-ncol: 2
+#| fig-height: 3.5
+ggdensity(df$resp, fill = "lightgray")
+ggqqplot(df$resp)
+```
+
+```{r}
+df %>% group_by(trat) %>% shapiro_test(resp) %>% kable()
+bartlett.test(resp ~ trat, data = df)
+df %>% levene_test(resp ~ trat) %>% kable()
+
+tab <- df %>%
+  group_by(trat) %>%
+  get_summary_stats(resp, type = "mean_sd") %>%
+  as.data.frame()
+tab %>% kable()
+
+tab %>%
+  summarise(reducao.com.tratamento = paste(round((1 - (min(mean) / max(mean))) * 100, 2), "%")) %>%
+  kable()
+```
+
+```{r}
+stat.test <- df %>% pairwise_sign_test(resp ~ trat)
+stat.test %>% kable()
+
+bxp <- ggpaired(df, x = "trat", y = "resp", color = "trat",
+                ylab = "Peso (g) de Plantas Daninhas", xlab = "",
+                label = TRUE, repel = TRUE, palette = "Dark2") +
+  theme_pubr(legend = "none")
+
+stat.test <- stat.test %>% add_xy_position(x = "trat")
+
+bxp + stat_pvalue_manual(stat.test) +
+  labs(subtitle = get_test_label(stat.test, detailed = TRUE))
+```
+
+## 17.25 · Mann-Whitney (duas variedades)
+
+Produção de duas variedades.
+
+```{r}
+df <- data.frame(
+  stringsAsFactors = TRUE,
+  var = c(rep("A", 14), rep("B", 15)),
+  prod = c(4.2, 3.5, 4.2, 5.8, 2.8, 4.8, 3.3, 5.1, 3.7, 2.5, 4.7, 5.9, 4.2, 5.2,
+           4.3, 2.5, 5.1, 1.8, 3.6, 3.8, 3.5, 4, 4.5, 4.5, 5.2, 4.1, 2.2, 1.7, 5)
+)
+
+df %>% group_by(var) %>% shapiro_test(prod) %>% kable()
+df %>% levene_test(prod ~ var) %>% kable()
+df %>% group_by(var) %>% get_summary_stats(prod, type = "median_iqr") %>% kable()
+```
+
+```{r}
+bxp <- ggboxplot(df, x = "var", y = "prod", color = "var", palette = "jco",
+                 ylab = "Produção (kg)", xlab = "Variedade",
+                 add = "jitter", bxp.errorbar = TRUE)
+
+stat.test <- df %>% wilcox_test(prod ~ var) %>% add_significance()
+stat.test %>% kable()
+df %>% wilcox_effsize(prod ~ var) %>% kable()
+
+stat.test <- stat.test %>% add_xy_position(x = "var")
+bxp + stat_pvalue_manual(stat.test) +
+  labs(subtitle = get_test_label(stat.test, detailed = TRUE)) +
+  theme_pubr(legend = "none")
+```
+
+## 17.26 · Mann-Whitney com tamanho de efeito
+
+Peso de plântulas de milho, controle vs. tratada.
+
+```{r}
+df <- data.frame(
+  stringsAsFactors = TRUE,
+  parcela = rep(1:8, 2),
+  trat = c(rep("controle", 8), rep("tratada", 8)),
+  resp = c(103.7, 88.5, 75.4, 97.8, 93.2, 81.4, 78.1, 105.4,
+           98.7, 112.4, 117.3, 102.5, 114.3, 116.4, 107.8, 104.3)
+)
+
+tab <- df %>%
+  group_by(trat) %>%
+  get_summary_stats(resp, type = "common") %>%
+  as.data.frame()
+tab %>% kable()
+
+tab %>%
+  summarise(ganho = paste(round((max(mean) - min(mean)) / min(mean) * 100, 2), "%")) %>%
+  kable()
+```
+
+```{r}
+stat.test <- df %>%
+  wilcox_test(resp ~ trat, detailed = TRUE) %>%
+  add_significance()
+stat.test %>% kable()
+df %>% wilcox_effsize(resp ~ trat) %>% kable()
+
+bxp <- ggboxplot(df, x = "trat", y = "resp", color = "trat",
+                 ylab = "Peso (g) Plântula de Milho", xlab = "", add = "jitter",
+                 palette = "Dark2", bxp.errorbar = TRUE) +
+  theme_pubr(legend = "none")
+
+stat.test <- stat.test %>% add_xy_position(x = "trat")
+bxp + stat_pvalue_manual(stat.test) +
+  labs(subtitle = get_test_label(stat.test, detailed = TRUE),
+       caption = get_pwc_label(stat.test))
+```
+
+## 17.27 · Kruskal-Wallis + Dunn
+
+Número de pencas por cacho de banana conforme o peso do rizoma plantado.
+
+```{r}
+df <- data.frame(
+  trat = rep(c("Rizoma 1kg", "Rizoma 2kg", "Rizoma 3kg"), each = 5),
+  r = rep(as.character(1:5), 3),
+  resp = c(7.2, 8.4, 8.2, 8.4, 7.8,
+           8.4, 8.8, 8.6, 9.7, 9.2,
+           9.0, 9.3, 9.0, 9.9, 10.1)
+)
+df$trat <- as.factor(df$trat)
+
+df %>% group_by(trat) %>% get_summary_stats(resp, type = "mean") %>% kable()
+df %>% group_by(trat) %>% shapiro_test(resp) %>% kable()
+df %>% levene_test(resp ~ trat) %>% kable()
+```
+
+```{r}
+res.kruskal <- df %>% kruskal_test(resp ~ trat)
+df %>% kruskal_effsize(resp ~ trat) %>% kable()
+
+pwc2 <- df %>%
+  dunn_test(resp ~ trat, p.adjust.method = "bonferroni") %>%
+  add_significance() %>%
+  add_xy_position(x = "trat")
+
+ggboxplot(df, x = "trat", y = "resp", color = "trat", palette = "jco",
+          bxp.errorbar = TRUE, add = "jitter") +
+  stat_pvalue_manual(pwc2, hide.ns = TRUE) +
+  labs(subtitle = get_test_label(res.kruskal, detailed = TRUE),
+       caption = get_pwc_label(pwc2)) +
+  theme_pubr(legend = "none") +
+  ylab("Número de pencas por cacho") +
+  xlab("")
+```
+
+## 17.28 · Friedman (blocos)
+
+Produção de quatro variedades de cana em seis blocos.
+
+```{r}
+df <- data.frame(
+  stringsAsFactors = TRUE,
+  blo = rep(paste0("b", 1:6), 4),
+  var = rep(c("Co 419", "Co 421", "CB-4170", "CB-4176"), each = 6),
+  resp = c(110.6, 119.5, 120.1, 105.3, 130.8, 138.1,
+           116.7, 128.4, 131.5, 114.8, 146.8, 155.5,
+           140.3, 150, 150.9, 144.7, 153.9, 156.9,
+           143.4, 153.8, 151.5, 144.1, 154.6, 159.3)
+)
+
+res.fried <- df %>% friedman_test(resp ~ var | blo)
+res.fried %>% kable()
+df %>% friedman_effsize(resp ~ var | blo) %>% kable()
+```
+
+```{r}
+#| classes: preview-image
+pwc <- df %>%
+  wilcox_test(resp ~ var, p.adjust.method = "bonferroni") %>%
+  add_significance() %>%
+  add_xy_position(x = "var")
+
+ggboxplot(df, x = "var", y = "resp", add = "jitter", color = "var", palette = "jco",
+          xlab = "", ylab = "Produção (t/ha)") +
+  theme_pubr(legend = "none") +
+  stat_pvalue_manual(pwc, hide.ns = TRUE) +
+  labs(subtitle = get_test_label(res.fried, detailed = TRUE),
+       caption = get_pwc_label(pwc))
+```
+
+## 17.29 · Correlação de Spearman
+
+DAP medido com sonda Pressler vs. seções transversais do tronco.
+
+```{r}
+df <- data.frame(
+  x = c(0.602, 0.636, 0.604, 0.548, 0.59, 0.592, 0.625, 0.641, 0.606, 0.502, 0.588, 0.594, 0.626),
+  y = c(0.619, 0.62, 0.62, 0.538, 0.616, 0.601, 0.664, 0.652, 0.579, 0.501, 0.59, 0.622, 0.606)
+)
+
+df %>% cor_test(method = "spearman", conf.level = 0.95) %>% add_significance() %>% kable()
+
+ggscatter(df, x = "x", y = "y",
+          add = "reg.line", conf.int = TRUE,
+          cor.coef = TRUE, cor.method = "spearman",
+          xlab = "DAP (Sonda Pressler)", ylab = "DAP (Seções transversais do tronco)")
+```
+
+## Referência
+
+Ferreira, P. V. (2018). *Estatística Experimental Aplicada às Ciências Agrárias*. Viçosa: Editora UFV.
+
+*Publicado originalmente no RPubs em agosto de 2020.*

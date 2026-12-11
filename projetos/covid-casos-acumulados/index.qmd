@@ -1,0 +1,21 @@
+---
+title: "Casos acumulados de COVID-19 no mundo"
+description: "Curvas em escala log2 desde o 100º caso: Brasil comparado com China, EUA, Itália, Espanha, Alemanha e Reino Unido."
+date: 2020-04-11
+categories: [COVID-19, ggplot2, Visualização]
+image: thumb.jpg
+---
+
+O gráfico que todo mundo acompanhava em abril de 2020, refeito em R: dias desde o 100º caso confirmado no eixo x e casos acumulados em escala log2 no eixo y, com os países de interesse destacados e o resto em cinza.
+
+Dados do ECDC (European Centre for Disease Prevention and Control) via pacote `covdata`, até 10/04/2020.
+
+**Ferramentas:** `covdata` · `ggplot2` · `ggrepel` · `paletteer`
+
+## Relatório original
+
+<iframe class="original-frame" src="original.html" loading="lazy" title="Relatório original: casos acumulados de COVID-19"></iframe>
+
+[Abrir em tela cheia ↗](original.html){.btn .btn-outline-primary target="_blank"}
+
+*Publicado originalmente no RPubs em abril de 2020.*

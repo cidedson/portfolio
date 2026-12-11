@@ -1,0 +1,25 @@
+---
+title: "Média móvel de COVID-19: Brasil, Bahia e Ilhéus"
+description: "Casos diários e média móvel de 7 dias em três escalas: país, estado e município, até julho de 2020."
+date: 2020-07-16
+categories: [COVID-19, Séries temporais, ggplot2]
+image: thumb.jpg
+---
+
+Passo a passo de como sair dos casos acumulados para a média móvel de 7 dias, que suaviza o efeito de fim de semana nas notificações.
+
+**O que tem dentro**
+
+- Brasil: casos novos por dia e média móvel, de janeiro a julho de 2020.
+- Bahia e Ilhéus: dados da Secretaria de Saúde do Estado, mesmo tratamento.
+- Código dobrável em cada etapa (carregar, conferir datas, filtrar, calcular, plotar).
+
+**Ferramentas:** `tidyverse` · `ggplot2`
+
+## Relatório original
+
+<iframe class="original-frame" src="original.html" loading="lazy" title="Relatório original: média móvel de COVID-19"></iframe>
+
+[Abrir em tela cheia ↗](original.html){.btn .btn-outline-primary target="_blank"}
+
+*Publicado originalmente no RPubs em julho de 2020.*

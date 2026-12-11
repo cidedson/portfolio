@@ -1,0 +1,17 @@
+---
+title: "Projetos"
+description: "Análises em R que publiquei entre 2020 e 2022."
+toc: false
+page-layout: full
+listing:
+  contents: projetos
+  type: grid
+  grid-columns: 3
+  sort: "date desc"
+  categories: true
+  image-height: 190px
+  fields: [image, date, title, description, categories]
+  feed: false
+---
+
+Os marcados com <span class="badge-repro">Reproduzível</span> têm o código executado pelo próprio site. Os outros são retratos de uma época (dados da pandemia, arquivos locais), então ficam preservados como foram publicados, com o código completo.
